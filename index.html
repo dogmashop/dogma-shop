@@ -1,0 +1,372 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dogma Shop — Всё для ваших гаджетов</title>
+    
+    <!-- Подключение шрифта Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключение иконок FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Настройка Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#06b6d4',
+                            purple: '#8b5cf6',
+                            dark: '#0f172a',
+                            card: '#1e293b'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(6, 182, 212, 0.4)' },
+                            '100%': { boxShadow: '0 0 30px rgba(139, 92, 246, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        /* Технологичный фон-сетка */
+        .bg-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Стилизация скроллбара */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+
+        /* Анимации появления */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen relative">
+
+    <!-- Фоновая сетка -->
+    <div class="fixed inset-0 z-[-1] bg-grid"></div>
+
+    <!-- Шапка сайта (Header) -->
+    <header class="fixed w-full top-0 z-50 glass-panel">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter flex items-center gap-2 group">
+                <i class="fa-solid fa-mobile-screen-button text-brand-cyan group-hover:rotate-12 transition-transform"></i>
+                <span>Dogma<span class="text-brand-purple">Shop</span></span>
+            </a>
+            <nav class="hidden md:flex gap-8 font-medium text-gray-300">
+                <a href="#services" class="hover:text-white hover:text-brand-cyan transition-colors">Услуги</a>
+                <a href="#unlock" class="hover:text-white hover:text-brand-cyan transition-colors">Разблокировка</a>
+                <a href="#advantages" class="hover:text-white hover:text-brand-cyan transition-colors">Почему мы</a>
+            </nav>
+            <a href="https://t.me/Dogma_Shopik" target="_blank" class="hidden md:inline-flex bg-gradient-to-r from-brand-cyan to-brand-purple hover:from-cyan-400 hover:to-purple-500 text-white px-6 py-2 rounded-full font-semibold transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(6,182,212,0.4)] flex items-center gap-2">
+                <i class="fa-brands fa-telegram"></i> Написать нам
+            </a>
+            <!-- Мобильное меню (кнопка) -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Мобильное меню (выпадающее) -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10 px-4 py-6 space-y-4 shadow-2xl absolute w-full">
+            <a href="#services" class="block text-gray-300 hover:text-white font-medium mobile-link text-lg">Услуги</a>
+            <a href="#unlock" class="block text-gray-300 hover:text-white font-medium mobile-link text-lg">Разблокировка</a>
+            <a href="#advantages" class="block text-gray-300 hover:text-white font-medium mobile-link text-lg">Почему мы</a>
+            <a href="https://t.me/Dogma_Shopik" target="_blank" class="block bg-gradient-to-r from-brand-cyan to-brand-purple text-center text-white px-5 py-3 rounded-full font-bold mt-6 shadow-lg">
+                <i class="fa-brands fa-telegram mr-2"></i>Написать в Telegram
+            </a>
+        </div>
+    </header>
+
+    <!-- Главный экран (Hero) -->
+    <section class="pt-36 pb-24 px-4 flex-grow flex items-center relative overflow-hidden">
+        <div class="container mx-auto text-center max-w-5xl relative fade-in-up">
+            <!-- Светящиеся сферы на фоне -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-brand-cyan rounded-full mix-blend-screen filter blur-[150px] opacity-30 z-0 animate-pulse"></div>
+            <div class="absolute top-1/2 left-1/3 w-96 h-96 bg-brand-purple rounded-full mix-blend-screen filter blur-[150px] opacity-30 z-0 animate-pulse" style="animation-delay: 2s;"></div>
+            
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 bg-white/5 backdrop-blur-md rounded-full px-5 py-2 text-sm font-medium text-gray-300 mb-8 border border-white/10 shadow-xl">
+                    <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+                    Всё для ваших гаджетов
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-8 leading-tight tracking-tight drop-shadow-2xl">
+                    Dogma Shop <br/>
+                    <span class="gradient-text">в одном месте!</span>
+                </h1>
+                
+                <p class="text-lg md:text-2xl text-gray-400 mb-12 leading-relaxed max-w-3xl mx-auto font-light">
+                    Мы помогаем вашим девайсам работать на максимум, спасаем в экстренных ситуациях и подбираем топовые новинки. 👋
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <a href="https://t.me/Dogma_Shopik" target="_blank" class="animate-glow bg-gradient-to-r from-brand-cyan to-brand-purple hover:from-cyan-400 hover:to-purple-500 text-white px-10 py-5 rounded-full font-bold text-lg transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                        <i class="fa-brands fa-telegram text-2xl"></i> Заказать сейчас
+                    </a>
+                    <a href="#services" class="glass-panel text-white hover:bg-white/10 px-10 py-5 rounded-full font-bold text-lg transition-all flex items-center justify-center gap-2">
+                        Смотреть услуги <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Раздел услуг -->
+    <section id="services" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-20 fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Чем мы занимаемся?</h2>
+                <div class="h-1 w-20 bg-gradient-to-r from-brand-cyan to-brand-purple mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Карточка 1: Продажа техники -->
+                <div class="glass-panel p-10 rounded-3xl hover:border-brand-cyan/50 hover:shadow-[0_0_50px_rgba(6,182,212,0.15)] transition-all duration-500 group relative overflow-hidden transform hover:-translate-y-2 fade-in-up delay-100">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-brand-cyan/20 blur-[50px] rounded-full group-hover:bg-brand-cyan/40 transition-all duration-700"></div>
+                    
+                    <div class="w-16 h-16 bg-cyan-500/20 border border-cyan-500/30 text-brand-cyan rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-lg">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mb-4">Продажа техники</h3>
+                    <p class="text-gray-400 mb-8 text-lg">Ищете новый гаджет или стильную защиту для старого? У нас огромный выбор:</p>
+                    
+                    <ul class="space-y-5 text-gray-300">
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0 border border-cyan-500/30">
+                                <i class="fa-solid fa-check text-brand-cyan text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">Смартфоны и планшеты</strong> от ведущих брендов.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0 border border-cyan-500/30">
+                                <i class="fa-solid fa-check text-brand-cyan text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">Умные часы и наушники</strong> для работы и спорта.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0 border border-cyan-500/30">
+                                <i class="fa-solid fa-check text-brand-cyan text-xs"></i>
+                            </div>
+                            <span><strong class="text-white">Стильные аксессуары:</strong> чехлы, стекла, зарядки, powerbank.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Карточка 2: Разблокировка -->
+                <div id="unlock" class="glass-panel p-10 rounded-3xl hover:border-brand-purple/50 hover:shadow-[0_0_50px_rgba(139,92,246,0.15)] transition-all duration-500 group relative overflow-hidden transform hover:-translate-y-2 fade-in-up delay-200">
+                    <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-brand-purple/20 blur-[50px] rounded-full group-hover:bg-brand-purple/40 transition-all duration-700"></div>
+                    
+                    <div class="w-16 h-16 bg-purple-500/20 border border-purple-500/30 text-brand-purple rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-lg">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mb-4">Разблокировка <span class="gradient-text block mt-1">Android (FRP / Google)</span></h3>
+                    <p class="text-gray-400 mb-8 text-lg">Забыли пароль или аккаунт? Решим проблему удаленно, ехать никуда не нужно!</p>
+                    
+                    <div class="bg-black/30 p-6 rounded-2xl border border-white/5 space-y-4">
+                        <div class="flex gap-4">
+                            <i class="fa-solid fa-laptop-code text-brand-purple mt-1"></i>
+                            <p class="text-sm text-gray-300"><strong class="text-white">Как это работает:</strong> Нужен только ПК и интернет. Снимаем блокировку через rudesktop за 15–30 минут.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="fa-solid fa-mobile text-brand-purple mt-1"></i>
+                            <p class="text-sm text-gray-300"><strong class="text-white">Поддерживаем:</strong> Samsung, Xiaomi, POCO, Realme, Honor, Tecno и др.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <i class="fa-solid fa-shield-halved text-brand-purple mt-1"></i>
+                            <p class="text-sm text-gray-300"><strong class="text-white">Условия:</strong> Гарантируем возврат средств, если разблокировка невозможна.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section id="advantages" class="py-24 relative">
+        <div class="container mx-auto px-4 max-w-6xl relative z-10 fade-in-up">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">💎 Почему выбирают нас?</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Мы делаем всё, чтобы каждый клиент остался доволен.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Репутация -->
+                <div class="glass-panel text-center p-8 rounded-3xl hover:-translate-y-3 transition-transform duration-300 group">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-orange-500/20 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-star text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Репутация</h4>
+                    <p class="text-gray-400">Мы дорожим каждым клиентом и гарантируем железобетонный результат работы.</p>
+                </div>
+
+                <!-- Скорость -->
+                <div class="glass-panel text-center p-8 rounded-3xl hover:-translate-y-3 transition-transform duration-300 group delay-100">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-emerald-400 to-green-600 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-green-500/20 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">Скорость</h4>
+                    <p class="text-gray-400">Моментальный ответ на заявки и оперативная доставка или разблокировка устройств.</p>
+                </div>
+
+                <!-- Связь -->
+                <div class="glass-panel text-center p-8 rounded-3xl hover:-translate-y-3 transition-transform duration-300 group delay-200">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-brand-cyan to-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-6 shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-headset text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">На связи</h4>
+                    <p class="text-gray-400">С удовольствием проконсультируем и подберем именно то, что нужно вам прямо сейчас.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал (Контакты) -->
+    <footer id="contact" class="glass-panel border-t-0 mt-12 pt-20 pb-10 relative overflow-hidden">
+        <!-- Свечение снизу -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-64 bg-brand-purple opacity-20 mix-blend-screen filter blur-[150px] z-0 pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 relative z-10 max-w-4xl text-center fade-in-up">
+            <h2 class="text-4xl font-bold mb-6">Готовы сделать заказ? 📥</h2>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Пишите нашему менеджеру (сразу указывайте модель устройства, если нужна разблокировка):
+            </p>
+            
+            <!-- Главная ссылка на ТГ -->
+            <a href="https://t.me/Dogma_Shopik" target="_blank" class="inline-flex items-center gap-4 bg-white text-gray-900 hover:bg-gray-100 px-10 py-6 rounded-3xl font-bold text-2xl md:text-3xl transition-all shadow-[0_0_40px_rgba(255,255,255,0.15)] mb-16 transform hover:scale-105">
+                <i class="fa-brands fa-telegram text-[#0088cc] text-5xl"></i>
+                @Dogma_Shopik
+            </a>
+            
+            <div class="bg-black/40 backdrop-blur-sm border border-white/10 rounded-3xl p-8 flex flex-col md:flex-row items-center justify-center gap-8 text-left mb-16 shadow-xl">
+                <div class="text-6xl animate-pulse">❤️</div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-2">Подписывайтесь!</h4>
+                    <p class="text-gray-400 text-lg">Включайте уведомления в канале, чтобы первыми узнавать о новых поступлениях и топовых скидках.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500">
+                <p>&copy; <span id="year"></span> Dogma Shop. Все права защищены.</p>
+                <a href="https://t.me/Dogma_Shopik" target="_blank" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-cyan hover:text-white transition-colors text-xl">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка Telegram -->
+    <a href="https://t.me/Dogma_Shopik" target="_blank" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-brand-cyan to-blue-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(6,182,212,0.6)] transition-all hover:scale-110 animate-float">
+        <i class="fa-brands fa-telegram"></i>
+    </a>
+
+    <!-- Скрипты -->
+    <script>
+        // Установка года
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Мобильное меню
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+            if(menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Закрытие меню при клике на ссылку
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if(!menu.classList.contains('hidden')) toggleMenu();
+            });
+        });
+
+        // Плавное появление (Intersection Observer)
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach((elem) => {
+            observer.observe(elem);
+        });
+    </script>
+</body>
+</html>
+
+
+```
